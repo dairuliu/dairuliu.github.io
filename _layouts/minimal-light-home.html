@@ -11,44 +11,114 @@ layout: compress
     {% include head/custom.html %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
     <link rel="stylesheet" href="{{ base_path }}/assets/css/academicons.css">
   </head>
 
   <body class="minimal-light-home">
-    <div class="minimal-light-shell">
-      <aside class="minimal-light-sidebar" itemscope itemtype="http://schema.org/Person">
-        {% assign author = site.author %}
-        {% if author.avatar %}
-          {% if author.avatar contains "://" %}
-            <img class="minimal-light-avatar" src="{{ author.avatar }}" alt="{{ author.name }}" fetchpriority="high">
-          {% else %}
-            <img class="minimal-light-avatar" src="{{ author.avatar | prepend: "/images/" | prepend: base_path }}" alt="{{ author.name }}" fetchpriority="high">
-          {% endif %}
-        {% endif %}
-
-        <h1 class="minimal-light-name" itemprop="name">{{ author.name | default: site.title }}<span class="minimal-light-name-local"> &#124; 刘岱儒</span></h1>
-        <p class="minimal-light-role">Undergraduate Student</p>
-        <p class="minimal-light-affiliation">Nankai University</p>
-        {% if author.email %}
-          <p class="minimal-light-email"><a href="mailto:{{ author.email }}">{{ author.email }}</a></p>
-        {% endif %}
-
-        <nav class="minimal-light-links" aria-label="Profile links">
-          {% if author.googlescholar %}
-            <a href="{{ author.googlescholar }}" aria-label="Google Scholar"><i class="ai ai-google-scholar"></i></a>
-          {% endif %}
-          <a href="{{ base_path }}/files/DairuLiu_CV.pdf" aria-label="CV">CV</a>
-          {% if author.github %}
-            <a href="https://github.com/{{ author.github }}" aria-label="GitHub"><i class="fab fa-github"></i></a>
-          {% endif %}
-          <a href="{{ base_path }}/images/wechat.jpg" aria-label="WeChat"><i class="fab fa-weixin"></i></a>
+    <header class="home-topbar">
+      <div class="home-container home-topbar-inner">
+        <a class="home-brand" href="#top">
+          <span class="home-brand-mark" aria-hidden="true">DL</span>
+          <span>{{ site.author.name | default: site.title }}</span>
+        </a>
+        <nav class="home-nav" aria-label="Primary navigation">
+          <a href="#framework">Framework</a>
+          <a href="#publications">Publications</a>
+          <a href="#news">News</a>
+          <a href="#experience">Experience</a>
+          <a class="home-nav-cv" href="{{ base_path }}/files/DairuLiu_CV.pdf" target="_blank" rel="noopener">CV</a>
         </nav>
-      </aside>
+      </div>
+    </header>
 
-      <main class="minimal-light-content">
-        {{ content }}
-      </main>
+    <main id="top" class="home-container home-main">
+      {{ content }}
+    </main>
+
+    <footer class="home-footer">
+      <div class="home-container home-footer-inner">
+        <span>&copy; {{ "now" | date: "%Y" }} {{ site.author.name | default: site.title }}</span>
+        <a href="#top">Back to top &uarr;</a>
+      </div>
+    </footer>
+
+    <div id="wechat-modal" class="home-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wechat-modal-title">
+      <div class="home-modal-backdrop" data-modal-close></div>
+      <div class="home-modal-card">
+        <div class="home-modal-header">
+          <span id="wechat-modal-title">WeChat</span>
+          <button type="button" class="home-modal-close" data-modal-close aria-label="Close">&times;</button>
+        </div>
+        <img src="{{ base_path }}/images/wechat.jpg" alt="Dairu Liu WeChat QR code" loading="lazy">
+      </div>
     </div>
+
+    <script>
+      (function () {
+        var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-pub-filter]'));
+        var cards = Array.prototype.slice.call(document.querySelectorAll('.pub-card'));
+        var jumpCards = Array.prototype.slice.call(document.querySelectorAll('[data-jump-filter]'));
+
+        function applyFilter(filter) {
+          var activeFilter = filter || 'all';
+          buttons.forEach(function (btn) {
+            var isMatch = btn.getAttribute('data-pub-filter') === activeFilter;
+            btn.classList.toggle('is-active', isMatch);
+            btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+          });
+          cards.forEach(function (card) {
+            var cat = card.getAttribute('data-category');
+            var show = activeFilter === 'all' || cat === activeFilter;
+            card.classList.toggle('is-hidden', !show);
+          });
+        }
+
+        buttons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            applyFilter(btn.getAttribute('data-pub-filter'));
+          });
+        });
+
+        jumpCards.forEach(function (el) {
+          el.addEventListener('click', function () {
+            var targetFilter = el.getAttribute('data-jump-filter');
+            applyFilter(targetFilter);
+            var pubSection = document.getElementById('publications');
+            if (pubSection) {
+              pubSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+          el.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              el.click();
+            }
+          });
+        });
+
+        var wechatTrigger = document.querySelector('[data-wechat-trigger]');
+        var wechatModal = document.getElementById('wechat-modal');
+        if (wechatTrigger && wechatModal) {
+          var closeModal = function () {
+            wechatModal.hidden = true;
+            document.body.style.overflow = '';
+          };
+          wechatTrigger.addEventListener('click', function (e) {
+            e.preventDefault();
+            wechatModal.hidden = false;
+            document.body.style.overflow = 'hidden';
+          });
+          Array.prototype.slice.call(wechatModal.querySelectorAll('[data-modal-close]')).forEach(function (el) {
+            el.addEventListener('click', closeModal);
+          });
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !wechatModal.hidden) {
+              closeModal();
+            }
+          });
+        }
+      })();
+    </script>
   </body>
 </html>
