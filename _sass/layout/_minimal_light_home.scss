@@ -220,7 +220,7 @@ body.minimal-light-home .section-header h2 {
 }
 
 body.minimal-light-home .home-hero h1 {
-  margin: 0 0 8px !important;
+  margin: 0 0 18px !important;
   font-family: inherit !important;
   font-size: 38px;
   font-weight: 700;
@@ -462,7 +462,7 @@ body.minimal-light-home .stack-card h3 {
 .stack-card-foot {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   padding-top: 10px;
   border-top: 1px solid var(--border);
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;

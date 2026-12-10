@@ -13,28 +13,23 @@ redirect_from:
 
 <section id="about" class="home-hero">
   <div class="hero-copy">
-    <div class="hero-eyebrow">
-      <span class="hero-dot" aria-hidden="true"></span>
-      <span>Incoming Ph.D. @ PKU EPIC Lab &middot; Intern @ GALBOT</span>
-    </div>
     <h1>Dairu Liu<span class="hero-name-cn">刘岱儒</span></h1>
-    <p class="hero-tagline">Humanoid Loco-Manipulation &middot; System 2 &middot; System 1 &middot; System 0</p>
     <div class="hero-bio">
       <p>
-        I am a senior undergraduate majoring in Software Engineering at <strong>Nankai University</strong> and an incoming Ph.D. student at <a href="https://pku-epic.github.io" target="_blank" rel="noopener"><strong>EPIC Lab</strong></a>, <strong>Peking University</strong>, advised by Prof. <a href="https://hughw19.github.io" target="_blank" rel="noopener"><strong>He Wang</strong></a>.
+        I am an incoming Ph.D. student at <a href="https://pku-epic.github.io" target="_blank" rel="noopener"><strong>EPIC Lab</strong></a>, <strong>Peking University</strong>, advised by Prof. <a href="https://hughw19.github.io" target="_blank" rel="noopener"><strong>He Wang</strong></a>.
       </p>
       <p>
-        Currently, I work on humanoid robotics as a research intern at <a href="https://www.galbot.com" target="_blank" rel="noopener"><img class="bio-icon" src="{{ base_path }}/images/icons/galbot.png" alt="" width="15" height="15"><strong>GALBOT</strong></a>, advised by Prof. <a href="https://hughw19.github.io" target="_blank" rel="noopener"><strong>He Wang</strong></a> and Prof. <a href="https://ericyi.github.io" target="_blank" rel="noopener"><strong>Li Yi</strong></a>. Previously, I was a research intern at <strong>THUNLP, Tsinghua University</strong>, studying multimodal reasoning with Prof. <a href="https://lpeng.net" target="_blank" rel="noopener"><strong>Peng Li</strong></a> and Prof. <a href="https://nlp.csai.tsinghua.edu.cn/~ly/" target="_blank" rel="noopener"><strong>Yang Liu</strong></a>.
+        Currently, I work on humanoid robotics as a research intern at <a href="https://www.galbot.com" target="_blank" rel="noopener"><img class="bio-icon" src="{{ base_path }}/images/icons/galbot.png" alt="" width="15" height="15"><strong>GALBOT</strong></a>, advised by Prof. <a href="https://hughw19.github.io" target="_blank" rel="noopener"><strong>He Wang</strong></a> and Prof. <a href="https://ericyi.github.io" target="_blank" rel="noopener"><strong>Li Yi</strong></a>.
       </p>
       <p>
-        At GALBOT, I explore humanoid robot learning across <strong>System 2 reasoning</strong>, <strong>System 1 VLA/WAM policies</strong>, and <strong>System 0 whole-body control</strong>&mdash;spanning frontier-scale VLA models, <strong>AstraBrain-WBC</strong> as a whole-body control foundation model and low-level cerebellum, and <strong>human egocentric data</strong> for humanoid learning.
+        I explore humanoid robot learning across <strong>System 2 Robot Use Agent</strong>, <strong>System 1 VLA/WAM policies</strong>, and <strong>System 0 whole-body control</strong>&mdash;spanning frontier-scale VLA models, <strong>Humanoid-GPT</strong> as a whole-body control foundation model and low-level cerebellum, and <strong>human egocentric data</strong> for humanoid learning.
       </p>
       <p class="hero-note">
         Feel free to reach out if you are interested in my work or would like to chat about any topic.
       </p>
     </div>
     <div class="hero-actions" aria-label="Profile links">
-      <a class="hero-pill hero-pill-primary" href="{{ base_path }}/files/DairuLiu_CV.pdf" target="_blank" rel="noopener">
+      <a class="hero-pill" href="{{ base_path }}/files/DairuLiu_CV.pdf" target="_blank" rel="noopener">
         <i class="fas fa-file-alt" aria-hidden="true"></i>
         <span>Curriculum Vitae</span>
       </a>
@@ -58,17 +53,12 @@ redirect_from:
   </div>
   <aside class="hero-portrait">
     <img src="{{ base_path }}/images/profile.png" alt="Dairu Liu" fetchpriority="high">
-    <div class="hero-portrait-meta">
-      <div>Beijing, China</div>
-      <div><a href="mailto:ironmt00@gmail.com">ironmt00@gmail.com</a></div>
-    </div>
   </aside>
 </section>
 
 <section id="framework" class="home-section">
   <div class="section-header">
     <h2>Research Stack</h2>
-    <p class="section-subtitle">Coordinated learning across reasoning, visuomotor policies, and whole-body physical control. Click a layer to filter publications.</p>
   </div>
   <div class="stack-shell">
     <div class="stack-grid">
@@ -80,7 +70,6 @@ redirect_from:
         <h3>Reasoning &amp; Agent Harness</h3>
         <p>Multimodal reasoning, frontier VLMs as embodied policies, physical recursive self-improvement, and automated robotic harnesses.</p>
         <div class="stack-card-foot">
-          <span>5 papers</span>
           <span>Filter &rarr;</span>
         </div>
       </div>
@@ -93,7 +82,6 @@ redirect_from:
         <h3>VLA / WAM &amp; Motion Policies</h3>
         <p>Scaling frontier-backbone VLA models, progressive Action&ndash;Language&ndash;Vision whole-body policies, and human egocentric data.</p>
         <div class="stack-card-foot">
-          <span>2 papers</span>
           <span>Filter &rarr;</span>
         </div>
       </div>
@@ -104,21 +92,10 @@ redirect_from:
           <span class="stack-layer-hint">Execution</span>
         </div>
         <h3>Whole-Body Control</h3>
-        <p>Zero-shot humanoid motion tracking, human-aligned evaluation rewards, data-centric motion selection, and AstraBrain-WBC.</p>
+        <p>Zero-shot humanoid motion tracking, human-aligned evaluation rewards, data-centric motion selection, and Humanoid-GPT.</p>
         <div class="stack-card-foot">
-          <span>3 papers</span>
           <span>Filter &rarr;</span>
         </div>
-      </div>
-    </div>
-    <div class="stack-loop">
-      <span class="stack-loop-label">CLOSED-LOOP GROUNDING</span>
-      <div class="stack-loop-items">
-        <span>Egocentric Human Data</span>
-        <span>&middot;</span>
-        <span>Execution-Grounded Actions</span>
-        <span>&middot;</span>
-        <span>Sim-to-Real Humanoid Deployment</span>
       </div>
     </div>
   </div>
@@ -157,7 +134,7 @@ redirect_from:
       </div>
       <div class="pub-body">
         <div class="pub-meta-row">
-          <span class="pub-venue-pill is-preprint">Tech Report &middot; 2026</span>
+          <span class="pub-venue-pill is-preprint">Tech Report 2026</span>
           <span class="pub-sys-pill is-s2">System 2</span>
         </div>
         <h3 class="pub-title"><a href="https://arxiv.org/abs/2609.38537" target="_blank" rel="noopener">Systematically Exploring the Capabilities of GPT-6 Astra as Embodied Policies</a></h3>
@@ -253,7 +230,7 @@ redirect_from:
       </div>
       <div class="pub-body">
         <div class="pub-meta-row">
-          <span class="pub-venue-pill is-preprint">Preprint &middot; 2026</span>
+          <span class="pub-venue-pill is-preprint">Preprint 2026</span>
           <span class="pub-sys-pill is-s1">System 1</span>
         </div>
         <h3 class="pub-title"><a href="https://arxiv.org/abs/2611.21607" target="_blank" rel="noopener">ScaleVLA: Scaling Vision-Language-Action Models to 552 Billion Parameters</a></h3>
@@ -291,7 +268,7 @@ redirect_from:
       </div>
       <div class="pub-body">
         <div class="pub-meta-row">
-          <span class="pub-venue-pill is-preprint">Preprint &middot; 2026</span>
+          <span class="pub-venue-pill is-preprint">Preprint 2026</span>
           <span class="pub-sys-pill is-s2">System 2</span>
         </div>
         <h3 class="pub-title"><a href="https://arxiv.org/abs/2611.41846" target="_blank" rel="noopener">Harness<sup>2</sup>: Building Robotic Harnesses with a VLM Harness for Fine-Grained Manipulation</a></h3>
@@ -311,7 +288,7 @@ redirect_from:
       </div>
       <div class="pub-body">
         <div class="pub-meta-row">
-          <span class="pub-venue-pill is-preprint">Preprint &middot; 2026</span>
+          <span class="pub-venue-pill is-preprint">Preprint 2026</span>
           <span class="pub-sys-pill is-s1">System 1</span>
         </div>
         <h3 class="pub-title"><a href="https://arxiv.org/abs/2611.37854" target="_blank" rel="noopener">ALV: Advancing Whole-Body Intelligence in Reverse, from Action to Language to Vision</a></h3>
@@ -331,7 +308,7 @@ redirect_from:
       </div>
       <div class="pub-body">
         <div class="pub-meta-row">
-          <span class="pub-venue-pill is-preprint">Preprint &middot; 2026</span>
+          <span class="pub-venue-pill is-preprint">Preprint 2026</span>
           <span class="pub-sys-pill is-s2">System 2</span>
         </div>
         <h3 class="pub-title"><a href="https://arxiv.org/abs/2610.26848" target="_blank" rel="noopener">Where is Physical RSI capability from? An Observational Scaling Law of LLM-as-policy</a></h3>
@@ -379,15 +356,15 @@ redirect_from:
           <span class="timeline-org">GALBOT</span>
           <span class="timeline-date">Dec 2025 &ndash; Present</span>
         </div>
-        <p class="timeline-role">Research Intern &middot; Beijing, China</p>
-        <p class="timeline-desc">Advised by Prof. <a href="https://ericyi.github.io" target="_blank" rel="noopener">Li Yi</a> and Prof. <a href="https://hughw19.github.io" target="_blank" rel="noopener">He Wang</a>. Working on humanoid S2&ndash;S1 VLA/WAM policies, S0 AstraBrain-WBC whole-body control, and human egocentric data.</p>
+        <p class="timeline-role">Research Intern, Beijing, China</p>
+        <p class="timeline-desc">Advised by Prof. <a href="https://ericyi.github.io" target="_blank" rel="noopener">Li Yi</a> and Prof. <a href="https://hughw19.github.io" target="_blank" rel="noopener">He Wang</a>. Working on humanoid S2&ndash;S1 VLA/WAM policies, S0 whole-body control, and human egocentric data.</p>
       </div>
       <div class="timeline-item">
         <div class="timeline-head">
           <span class="timeline-org">THUNLP &vert; AIR, Tsinghua University</span>
           <span class="timeline-date">Apr 2024 &ndash; Jan 2026</span>
         </div>
-        <p class="timeline-role">Research Intern &middot; Beijing, China</p>
+        <p class="timeline-role">Research Intern, Beijing, China</p>
         <p class="timeline-desc">Advised by Prof. <a href="https://lpeng.net" target="_blank" rel="noopener">Peng Li</a> and Prof. <a href="https://nlp.csai.tsinghua.edu.cn/~ly/" target="_blank" rel="noopener">Yang Liu</a>. Studied multimodal reasoning via Visual Abstract Thinking (VAT) and time-aware cross-modal perception (EscapeCraft-4D).</p>
       </div>
     </div>
@@ -407,7 +384,7 @@ redirect_from:
           <span class="timeline-org">Nankai University</span>
           <span class="timeline-date">2023 &ndash; 2027 (exp.)</span>
         </div>
-        <p class="timeline-role">B.Eng. in Software Engineering &middot; Tianjin, China</p>
+        <p class="timeline-role">B.Eng. in Software Engineering, Tianjin, China</p>
       </div>
       <ul class="awards-list">
         <li><strong>National Scholarship</strong><span>2026</span></li>
